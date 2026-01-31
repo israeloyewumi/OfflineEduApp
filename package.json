@@ -1,0 +1,90 @@
+{
+  "name": "offlineeduapp",
+  "version": "1.1.1",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "generate-licenses": "node generate-licenses.js",
+    "build:modern": "cross-env BUILD_TYPE=modern electron-builder --win --x64 --ia32",
+    "build:legacy": "npm install electron@21.4.4 && cross-env BUILD_TYPE=legacy electron-builder --win --x64 --ia32 && npm install electron@28.0.0",
+    "build:all": "npm run build:modern && npm run build:legacy"
+  },
+  "keywords": [],
+  "author": "Your Name",
+  "license": "ISC",
+  "description": "Offline Educational App",
+  "devDependencies": {
+    "cross-env": "^10.1.0",
+    "electron": "^28.0.0",
+    "electron-builder": "^24.0.0"
+  },
+  "dependencies": {
+    "@electron/remote": "^2.1.3",
+    "animate.css": "^4.1.1",
+    "bootstrap": "^5.3.8",
+    "fs-extra": "^11.0.0",
+    "node-machine-id": "^1.1.12"
+  },
+  "build": {
+    "appId": "com.yourcompany.offlineeduapp",
+    "productName": "OfflineEduApp",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "**/*",
+      "!generate-licenses.js",
+      "!batch_licenses_*/**",
+      "!LICENSE_*.txt",
+      "!*.csv",
+      "!.git/**",
+      "!.vscode/**",
+      "!README.md",
+      "!scripts/**"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64",
+            "ia32"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "asar": true
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "perMachine": false,
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "artifactName": "${productName}-${version}-${os}-${arch}-${env.BUILD_TYPE}.${ext}"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "icon": "build/icon.icns",
+      "category": "public.app-category.education",
+      "asar": true
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "icon": "build/icons",
+      "category": "Education",
+      "asar": true
+    },
+    "compression": "maximum",
+    "extraMetadata": {
+      "main": "main.js"
+    }
+  }
+}
